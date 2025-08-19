@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pH Check - Zing Zing Edition</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.6);
+      border: 3px solid #ff00ff;
+      border-radius: 25px;
+      padding: 40px;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 0 25px #ff00ff, 0 0 50px #00ffff;
+      text-align: center;
+      animation: neonPulse 3s infinite ease-in-out;
+    }
+
+    @keyframes neonPulse {
+      0%, 100% {
+        box-shadow: 0 0 25px #ff00ff, 0 0 50px #00ffff;
+      }
+      50% {
+        box-shadow: 0 0 35px #00ffff, 0 0 60px #ff00ff;
+      }
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 30px;
+      color: #00ffff;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 22px;
+      border-radius: 10px;
+      border: 2px solid #ff00ff;
+      background: black;
+      color: #fff;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    button {
+      background: linear-gradient(to right, #ff00cc, #3333ff);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 10px #ff00ff;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #00ffff;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffcc00;
+      text-shadow: 0 0 10px #ffcc00;
+      min-height: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>pH Zing Checker</h1>
+    <input type="number" id="ph" step="0.1" placeholder="ใส่ค่า pH ที่นี่...">
+    <button onclick="checkPH()">🔥 เช็คเลย! 🔥</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkPH() {
+      const ph = parseFloat(document.getElementById('ph').value);
+      const result = document.getElementById('result');
+      let message = '';
+
+      if (isNaN(ph)) {
+        message = '🚫 ใส่ค่ามาให้ถูกก่อนสิจ๊ะ!';
+      } else if (ph <= 4.0) {
+        message = '💀 ต่ำจัด! ปลาตายเรียบ!';
+      } else if (ph > 4.0 && ph < 6.0) {
+        message = '⚠️ ต่ำไปนิด โตช้า สืบพันธุ์ไม่ออก!';
+      } else if (ph >= 6.5 && ph <= 9.0) {
+        message = '✅ เป๊ะเว่อร์! เหมาะกับการเลี้ยงสุด ๆ';
+      } else if (ph > 9.0 && ph <= 11.0) {
+        message = '🚫 สูงไปนิด อยู่ไปนาน ๆ ไม่ไหวแน่นอน';
+      } else if (ph > 11.0) {
+        message = '☠️ พิษแรง แรงจนปลาเบลอ!';
+      } else {
+        message = '❓ ค่าอยู่ตรงรอยต่อ ยังไม่ชัวร์!';
+      }
+
+      result.innerText = message;
+    }
+  </script>
+
+</body>
+</html>
